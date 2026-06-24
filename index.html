@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio - M. Iqbal Al Mubarok</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* =========================================
+           1. RESET DASAR
+           ========================================= */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: #e9ecef; 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        /* =========================================
+           2. KOTAK UTAMA (CONTAINER)
+           ========================================= */
+        .kontainer-web {
+            width: 100%;
+            max-width: 1100px;
+            background-color: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15); 
+            overflow: hidden; 
+        }
+
+        /* =========================================
+           3. BAGIAN ATAS (HEADER MERAH MAROON)
+           ========================================= */
+        .header-profil {
+            background: linear-gradient(135deg, #7b241c, #922b21); 
+            color: #ffffff;
+            padding: 40px 50px;
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .foto-lingkaran {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            object-fit: cover;
+            object-position: top;
+            border: 5px solid rgba(255, 255, 255, 0.3); 
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            background-color: #fff;
+        }
+
+        /* Pengaturan Tabel Identitas Header */
+        .info-header {
+            color: #ffffff;
+        }
+
+        .tabel-identitas {
+            border-collapse: collapse; 
+        }
+
+        .tabel-identitas td {
+            padding: 6px 0; 
+            vertical-align: middle;
+            font-size: 20px; /* Ukuran font dibuat SAMA semua */
+        }
+
+        .tabel-identitas .label {
+            font-weight: 600; /* Teks kiri ditebalkan */
+            white-space: nowrap; 
+        }
+
+        .tabel-identitas .titik-dua {
+            padding: 0 15px; 
+            font-weight: 600;
+        }
+
+        .tabel-identitas .nilai {
+            font-weight: 600; /* Teks kanan ditebalkan agar seragam */
+        }
+
+        /* =========================================
+           4. PEMBUNGKUS KONTEN TENGAH (KIRI & KANAN)
+           ========================================= */
+        .area-tengah {
+            display: flex;
+            min-height: 450px; 
+        }
+
+        /* --- SIDEBAR KIRI (BIRU DONGKER) --- */
+        .sidebar-kiri {
+            width: 320px;
+            background-color: #1a252f; 
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .menu-item {
+            padding: 20px 25px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-left: 5px solid transparent; 
+        }
+
+        .menu-item:hover {
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+
+        .menu-item.aktif {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-left: 5px solid #3498db; 
+        }
+
+        .menu-item h4 {
+            font-size: 15px;
+            font-weight: 600;
+            color: #f39c12; 
+            margin-bottom: 5px;
+        }
+
+        .menu-item p {
+            font-size: 13px;
+            color: #bdc3c7;
+            line-height: 1.5;
+        }
+
+        /* --- KONTEN KANAN (PUTIH BERSIL) --- */
+        .konten-kanan {
+            flex: 1; 
+            background-color: #ffffff;
+            padding: 40px 50px;
+            color: #333333;
+        }
+
+        .halaman {
+            display: none;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+
+        .halaman.aktif {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .halaman h2 {
+            font-size: 24px;
+            color: #7b241c; 
+            margin-bottom: 20px;
+            border-bottom: 2px solid #ecf0f1;
+            padding-bottom: 10px;
+        }
+
+        .halaman p {
+            font-size: 15px;
+            line-height: 1.8;
+            margin-bottom: 15px;
+            color: #555;
+        }
+
+        .halaman ul {
+            margin-left: 20px;
+            margin-bottom: 15px;
+        }
+
+        .halaman ul li {
+            font-size: 15px;
+            line-height: 1.8;
+            color: #555;
+            margin-bottom: 8px;
+        }
+
+        /* =========================================
+           5. BAGIAN BAWAH (FOOTER HIJAU TEAL)
+           ========================================= */
+        .footer-web {
+            background-color: #117a65; 
+            color: #ffffff;
+            text-align: center;
+            padding: 20px;
+            font-size: 16px;
+            font-style: italic;
+            font-weight: 300;
+            letter-spacing: 1px;
+        }
+
+        /* =========================================
+           6. PENGATURAN LAYAR HP (RESPONSIF)
+           ========================================= */
+        @media (max-width: 768px) {
+            .header-profil {
+                flex-direction: column;
+                text-align: center;
+                padding: 30px 20px;
+            }
+            .foto-lingkaran {
+                margin-bottom: 15px;
+            }
+            .area-tengah {
+                flex-direction: column;
+            }
+            .sidebar-kiri {
+                width: 100%;
+            }
+            .konten-kanan {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="kontainer-web">
+
+        <header class="header-profil">
+            <img src="iqbal.png" alt="Foto Profil M. Iqbal" class="foto-lingkaran">
+            
+            <div class="info-header">
+                <table class="tabel-identitas">
+                    <tr>
+                        <td class="label">Nama</td>
+                        <td class="titik-dua">:</td>
+                        <td class="nilai">M. Iqbal Al Mubarok</td>
+                    </tr>
+                    <tr>
+                        <td class="label">NIM</td>
+                        <td class="titik-dua">:</td>
+                        <td class="nilai">701250318</td>
+                    </tr>
+                    <tr>
+                        <td class="label">Kelas</td>
+                        <td class="titik-dua">:</td>
+                        <td class="nilai">H</td>
+                    </tr>
+                    <tr>
+                        <td class="label">Mata Kuliyah</td>
+                        <td class="titik-dua">:</td>
+                        <td class="nilai">Pemrograman Web</td>
+                    </tr>
+                </table>
+            </div>
+        </header>
+
+        <div class="area-tengah">
+            
+            <aside class="sidebar-kiri">
+                <div class="menu-item aktif" onclick="gantiHalaman('profil', this)">
+                    <h4>Profil</h4>
+                    <p>M. Iqbal Al Mubarok<br>Lahir: 07 Okt 2006</p>
+                </div>
+                <div class="menu-item" onclick="gantiHalaman('pendidikan', this)">
+                    <h4>Riwayat Pendidikan</h4>
+                    <ul style="font-size: 13px; color: #bdc3c7; line-height: 1.5; margin-left: 15px; padding-left: 10px;">
+                        <li>SD 34 kec.VII koto kab. Tebo</li>
+                        <li>SMP ponpes AR-RAHMAN LQ.MA</li>
+                        <li>SMA Ponpes AR-RAHMAN LQ.MA</li>
+                        <li>
+                            S1 UIN STS JAMBI <br>
+                            Fak Sains dan Teknologi Prodi Sistem Informasi
+                        </li>
+                    </ul>
+                </div>
+                <div class="menu-item" onclick="gantiHalaman('organisasi', this)">
+                    <h4>Riwayat Organisasi</h4>
+                    <p>• Social Leader Batch 2<br>• Jambi</p>
+                </div>
+                <div class="menu-item" onclick="gantiHalaman('pekerjaan', this)">
+                    <h4>Riwayat Pekerjaan</h4>
+                    <p>• ASN Kementerian Hukum dan Ham<br>• Pantarlih Pemilu</p>
+                </div>
+                <div class="menu-item" onclick="gantiHalaman('karya', this)">
+                    <h4>Karya Tulis / Produk</h4>
+                    <p>• Dashboard Rekapitulasi<br>• Web Development</p>
+                </div>
+            </aside>
+
+            <main class="konten-kanan">
+                
+                <div id="profil" class="halaman aktif">
+                    <h2>Portofolio Diri 5 Tahun Mendatang</h2>
+                    <p>Nama saya M. Iqbal Al Mubarok. Saya telah menyelesaikan pendidikan jenjang Strata 1 dengan gelar Sarjana Komputer (S.Kom).</p>
+                    <p>Saat ini, saya mengabdi sebagai Aparatur Sipil Negara (ASN) di lingkungan Kementerian Hukum dan Ham Provinsi Jambi. Selain menjalankan tugas operasional data, saya memiliki minat mendalam pada bidang teknologi informasi, khususnya pemrograman web modern.</p>
+                    <p>Target dan dedikasi saya adalah terus mengimplementasikan teknologi (seperti HTML, CSS, JavaScript, dan Python) untuk menciptakan efisiensi data, serta terus memperluas jaringan melalui kegiatan sosial kemasyarakatan.</p>
+                </div>
+
+                <div id="pendidikan" class="halaman">
+                    <h2>Riwayat Pendidikan Formal</h2>
+                    <ul>
+                        <li><strong>Sekolah Dasar (SD) – Sekolah Menengah Pertama (SMP)</strong><br>Memulai perjalanan pendidikan dasar dan menengah dengan membangun fondasi kedisiplinan, kemampuan komunikasi, dan rasa ingin tahu yang tinggi terhadap hal-hal baru.</li>
+                        <li><strong>Sekolah Menengah Atas (SMA)</strong><br>Pada masa ini, kemampuan logika dan ketertarikan terhadap dunia teknologi mulai terbentuk dan terasah.</li>
+                        <li><strong>S1 Komputer (S.Kom)</strong><br>Menyelesaikan gelar sarjana di UIN STS JAMBI dengan bekal ilmu komputer yang komprehensif. Selama masa perkuliahan, saya mendalami pemecahan masalah berbasis teknologi, pengembangan sistem, dan siap mengaplikasikan pengetahuan komputasi ke dalam dunia profesional.</li>
+                        <li><strong>Pengembangan Diri (Teknologi)</strong><br>Aktif mempelajari pemrograman secara mandiri termasuk pembuatan antarmuka web, visualisasi data, dan implementasi algoritma trading.</li>
+                    </ul>
+                </div>
+
+                <div id="organisasi" class="halaman">
+                    <h2>Pengalaman Organisasi</h2>
+                    <ul>
+                        <li><strong>Anggota - Social Leader Batch 2 (Jambi)</strong><br>Periode: Januari 2026 - Sekarang. Terlibat dalam inisiatif kepemimpinan dan proyek sosial kemasyarakatan di wilayah Jambi.</li>
+                    </ul>
+                </div>
+
+                <div id="pekerjaan" class="halaman">
+                    <h2>Riwayat Pekerjaan & Karir</h2>
+                    <ul>
+                        <li><strong>Aparatur Sipil Negara (ASN PPPK)</strong><br>Instansi: Kanwil Kementerian Hukum dan Ham (Sekarang)<br>Tugas: Mengelola operasional data teknis dan sistem informasi.</li>
+                        <li><strong>Anggota Pantarlih</strong><br>TPS 014 / TPS 001 Kota Jambi (Siklus Pemilu 2024)<br>Tugas: Mengelola dan merekapitulasi data riwayat pemilih secara akurat.</li>
+                    </ul>
+                </div>
+
+                <div id="karya" class="halaman">
+                    <h2>Karya Tulis & Produk Digital</h2>
+                    <ul>
+                        <li><strong>Dashboard Interaktif Rekapitulasi Pemilih (2025)</strong><br>Produk web yang dibangun secara mandiri menggunakan perpaduan HTML, CSS, dan JavaScript untuk memvisualisasikan data daerah secara *real-time*.</li>
+                        <li><strong>Konten Desain & Edukasi Visual</strong><br>Menggunakan perangkat lunak editing seperti Canva, CapCut, dan Affinity untuk menciptakan grafis edukatif dan presentasi teknis.</li>
+                    </ul>
+                </div>
+
+            </main>
+        </div>
+
+        <footer class="footer-web">
+            "Keberhasilan bukan hasil dari satu spekulasi besar, melainkan akumulasi dari keputusan-keputusan kecil yang terukur"
+        </footer>
+
+    </div>
+
+    <script>
+        function gantiHalaman(idHalaman, elemenYangDiklik) {
+            let semuaHalaman = document.querySelectorAll('.halaman');
+            semuaHalaman.forEach(function(hal) {
+                hal.classList.remove('aktif');
+            });
+
+            document.getElementById(idHalaman).classList.add('aktif');
+
+            let semuaMenu = document.querySelectorAll('.menu-item');
+            semuaMenu.forEach(function(menu) {
+                menu.classList.remove('aktif');
+            });
+
+            elemenYangDiklik.classList.add('aktif');
+        }
+    </script>
+
+</body>
+</html>
